@@ -42,7 +42,7 @@
     --ink: #f7f1e8; --ink-dim: rgba(247,241,232,.72);
     --card: rgba(247,241,232,.055); --card-edge: rgba(247,241,232,.13);
     background:
-      radial-gradient(60rem 22rem at 50% 30rem, rgba(233,138,60,.28), transparent 70%),
+      radial-gradient(60rem 22rem at 50% 30rem, rgba(233,138,60,.28), transparent 70%) no-repeat,
       linear-gradient(to bottom, #171136 0, var(--sky-mid) 14rem, #2a1b4c 30rem, #171136 46rem) no-repeat,
       #171136;
     line-height: 1.75;
@@ -142,7 +142,7 @@
     display: inline-block;
     background: var(--accent); color: #2a1606;
     font-weight: 700; text-decoration: none;
-    padding: .85rem 1.8rem; border-radius: 999px;
+    padding: .85rem 1.8rem; border-radius: 999px; line-height: 1.35; text-align: center;
     box-shadow: 0 6px 24px rgba(255,179,71,.35);
     transition: transform .15s ease, box-shadow .15s ease;
   }
@@ -175,7 +175,7 @@
     border-bottom: 1px solid rgba(247,241,232,.09);
   }
   .article ul:has(> li > a:only-child) li a { text-decoration: none; }
-  .article ul:has(> li > a:only-child) li a::after { content: " →"; opacity: .6; }
+  .article ul:has(> li > a:only-child) li a::after { content: "\00a0→"; opacity: .6; }
   /* The last list is the sources: small print. */
   .article main > ul:last-of-type li { font-size: .86rem; padding: .4rem 0; }
   .article main > ul:last-of-type li a { color: var(--ink-dim); }
