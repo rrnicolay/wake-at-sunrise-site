@@ -2,6 +2,7 @@
 """Wire every page of the site into its ten language versions.
 
 For each page in each language this script (idempotently):
+  - writes the page's own <link rel="canonical">, adding it where missing;
   - replaces the <link rel="alternate" hreflang> block with the full set
     (all ten languages + x-default), right after the canonical link;
   - replaces the language switcher with a <details> menu of all ten
@@ -101,6 +102,15 @@ def process(page, code):
         print("missing", path)
         return False
     s = open(path, encoding="utf-8").read()
+    # Canonical: every page names its own address (a home page its folder
+    # address). The help, privacy, press and data-deletion pages had none
+    # until 2026-12-20, leaving Google to pick among near-identical
+    # translations.
+    canon = f'<link rel="canonical" href="{url(path)}">'
+    if '<link rel="canonical"' in s:
+        s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: canon, s, count=1)
+    else:
+        s = s.replace("</head>", canon + "\n</head>", 1)
     # hreflang block, right after canonical.
     s = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", s)
     alt = alternates(page)
