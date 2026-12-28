@@ -37,8 +37,8 @@ Shared: `styles.css` (landing), `doc.css` (other pages), `beta.js`,
 **Languages are wired by `python3 tools/i18n.py`** (run it after adding or
 renaming a page; the page map is at the top of the script). On every page it
 writes the full `hreflang` set (ten languages + `x-default` → English), the
-language menu, and the `lang.js` tag, and it regenerates `sitemap.xml`. In a
-new page put `<!--LANGS-->` where the menu goes.
+language menu, and the `lang.js` tag, and it regenerates `sitemap.xml` and
+`sitemap.txt`. In a new page put `<!--LANGS-->` where the menu goes.
 
 `lang.js`: on the root `index.html` only, a first-time visitor is sent to the
 home page in their browser's language (`navigator.languages`; `no`/`nn` →
