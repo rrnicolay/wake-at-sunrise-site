@@ -6,7 +6,7 @@
 <title>Wie die App den Sonnenaufgang berechnet — Wake at Sunrise</title>
 <meta name="description" content="Standort, die Sonnengleichungen der NOAA, Zwischenspeicher und Systemwecker: wie die App aus deinem Ort den Wecker für morgen macht und wie genau das ist.">
 <meta property="og:title" content="Wie Wake at Sunrise den Sonnenaufgang auf deinem Handy berechnet">
-<meta property="og:description" content="Der Standort, die Sonnengleichungen der NOAA, der Zwischenspeicher und der Systemwecker: wie die App aus deinem Aufenthaltsort genau den Wecker für morgen macht und wie genau das ist.">
+<meta property="og:description" content="Der Standort, die Sonnengleichungen der NOAA, der Zwischenspeicher und der Systemwecker: wie genau die App aus deinem Ort den Wecker für morgen macht und wie präzise das ist.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://rrnicolay.github.io/wake-at-sunrise-site/press/feature-graphic-de.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Wie Wake at Sunrise den Sonnenaufgang auf deinem Handy berechnet",
-  "description": "Der Standort, die Sonnengleichungen der NOAA, der Zwischenspeicher und der Systemwecker: wie die App aus deinem Aufenthaltsort genau den Wecker für morgen macht und wie genau das ist.",
+  "description": "Der Standort, die Sonnengleichungen der NOAA, der Zwischenspeicher und der Systemwecker: wie genau die App aus deinem Ort den Wecker für morgen macht und wie präzise das ist.",
   "inLanguage": "de",
   "datePublished": "2026-11-18",
   "dateModified": "2026-11-18",
@@ -56,7 +56,7 @@
   <p>Wake at Sunrise klingelt zum echten Sonnenaufgang dort, wo du bist. Dahinter steht kein Server: Das Handy erledigt die ganze Arbeit. So funktioniert es genau, Schritt für Schritt, einschließlich der Grenzen.</p>
 
   <h2>1. Wo du bist, ungefähr</h2>
-  <p>Die App fragt nach einer Genauigkeit auf Netzwerkebene, nicht nach GPS-Präzision (auf Android fordert sie nur den ungefähren Standort an), daher ist die Position auf etwa hundert Meter bis wenige Kilometer genau. Das reicht, denn der Sonnenaufgang ändert sich auf der Karte nur langsam: um etwa eine Minute pro 20 bis 30 km, die du dich nach Osten oder Westen bewegst. Die App behält die zuletzt ermittelten Koordinaten, damit sie den Sonnenaufgang von morgen beim Öffnen sofort anzeigen kann, und aktualisiert sie im Hintergrund. Wenn du dich mehr als 25 km entfernt hast, rechnet sie neu. Die Koordinaten verlassen nie das Handy.</p>
+  <p>Die App fordert nur eine Ortung über das Netz an, keine GPS-Präzision (auf Android nur den ungefähren Standort), daher ist die Position auf etwa hundert Meter bis wenige Kilometer genau. Das reicht, denn der Sonnenaufgang ändert sich auf der Karte nur langsam: um etwa eine Minute pro 20 bis 30 km, die du dich nach Osten oder Westen bewegst. Die App behält die zuletzt ermittelten Koordinaten, damit sie den Sonnenaufgang von morgen beim Öffnen sofort anzeigen kann, und aktualisiert sie im Hintergrund. Wenn du dich mehr als 25 km entfernt hast, rechnet sie neu. Die Koordinaten verlassen nie das Handy.</p>
 
   <h2>2. Die Sonnengleichungen</h2>
   <p>Der Sonnenaufgang selbst stammt aus den Gleichungen, die die NOAA in ihrem Solar Calculator verwendet und die auf Jean Meeus' Buch <em>Astronomical Algorithms</em> beruhen (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, Details zur Berechnung</a>). Die App nutzt eine Open-Source-Implementierung davon, das Paket <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>, eine Portierung von <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. Für ein bestimmtes Datum und einen bestimmten Ort ermittelt es:</p>
@@ -68,11 +68,11 @@
   </ul>
   <p>Diese letzte Zahl ist die Definition des Sonnenaufgangs. Die zusätzlichen 0,833 Grad unter dem Horizont berücksichtigen den Radius der Sonne, denn Sonnenaufgang ist, wenn ihr oberer Rand erscheint, sowie die Brechung des Lichts in der Atmosphäre, durch die wir die Sonne etwas früher sehen, als sie geometrisch über dem Horizont steht.</p>
 
-  <h2>3. Rohe Rechenkraft, dann ein Zwischenspeicher</h2>
-  <p>Das Paket findet den Sonnenaufgang, indem es die Position der Sonne für jede Sekunde des Tages auswertet, was auf einem Handy etwa 80 Millisekunden pro Datum dauert. Das ist zu langsam, um es zu wiederholen, während du den Schieberegler für die Verschiebung ziehst, deshalb berechnet die App zwölf Tage auf einmal in einem Hintergrund-Thread, speichert sie und liest sie danach aus dem Speicher. Die Jahreskurve auf dem Startbildschirm berechnet Stichproben von Daten übers ganze Jahr, ebenfalls in einem Hintergrund-Thread.</p>
+  <h2>3. Erst stur durchrechnen, dann zwischenspeichern</h2>
+  <p>Das Paket findet den Sonnenaufgang, indem es die Position der Sonne für jede Sekunde des Tages auswertet, was auf einem Handy etwa 80 Millisekunden pro Datum dauert. Das ist zu langsam, um es zu wiederholen, während du den Schieberegler für die Verschiebung ziehst, deshalb berechnet die App zwölf Tage auf einmal in einem Hintergrund-Thread, speichert sie und liest sie danach aus dem Speicher. Für die Jahreskurve auf dem Startbildschirm berechnet sie den Sonnenaufgang an ausgewählten Tagen übers ganze Jahr, ebenfalls in einem Hintergrund-Thread.</p>
 
   <h2>4. Vom Sonnenaufgang zum Wecker</h2>
-  <p>Die App addiert deine Verschiebung (bis zu 60 Minuten vor oder nach Sonnenaufgang), rundet auf die nächste volle Minute, damit der Wecker genau zu der angezeigten Zeit klingelt, und sucht den nächsten Tag, der zu deinen gewählten Wecktagen gehört. Sie rechnet in UTC und überlässt die Umrechnung in die Ortszeit den Zeitzonenregeln des Handys, sodass Sommerzeit- und Zeitzonenwechsel vom Betriebssystem behandelt werden.</p>
+  <p>Die App addiert deine Verschiebung (bis zu 60 Minuten vor oder nach Sonnenaufgang), rundet auf ganze Minuten, damit der Wecker genau zu der angezeigten Zeit klingelt, und sucht den nächsten Tag, der zu deinen gewählten Wecktagen gehört. Sie rechnet in UTC und überlässt die Umrechnung in die Ortszeit den Zeitzonenregeln des Handys, sodass sich das Betriebssystem um Zeitumstellung und Zeitzonenwechsel kümmert.</p>
   <p>Dann übergibt sie den Wecker an das System: an den Alarmdienst von Android oder an AlarmKit, Apples mit iOS 26 eingeführtes Wecker-Framework. Deshalb klingelt der Wecker auch, wenn die App geschlossen ist. Auf Android prüft eine Hintergrundaufgabe den Zeitplan mehrmals am Tag und nach einem Neustart. Auf iOS werden die kommenden Morgen im Voraus mit AlarmKit geplant und nachgefüllt, wenn du die App öffnest oder einen Wecker stoppst.</p>
 
   <h2>Wie genau ist das?</h2>

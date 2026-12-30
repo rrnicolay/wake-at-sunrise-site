@@ -56,7 +56,7 @@
   <p>Wake at Sunrise ringer ved den rigtige solopgang, hvor du er. Der står ingen server bag: Telefonen klarer det hele. Her kan du se præcis hvordan, trin for trin, inklusive begrænsningerne.</p>
 
   <h2>1. Hvor du er, omtrent</h2>
-  <p>Appen beder om nøjagtighed på netværksniveau, ikke GPS-præcision (på Android anmoder den kun om omtrentlig placering), så positionen er præcis inden for et sted mellem hundrede meter og nogle få kilometer. Det er nok, fordi solopgangen ændrer sig langsomt hen over kortet: med omkring et minut for hver 20 til 30 km, du bevæger dig mod øst eller vest. Appen gemmer de seneste koordinater, den har fået, så den kan vise morgendagens solopgang med det samme, når den åbner, og opdaterer dem i baggrunden. Hvis du har flyttet dig mere end 25 km, beregner den igen. Koordinaterne forlader aldrig telefonen.</p>
+  <p>Appen beder om nøjagtighed på netværksniveau, ikke GPS-præcision (på Android anmoder den kun om omtrentlig placering), så positionen har en usikkerhed på alt fra hundrede meter til nogle få kilometer. Det er nok, fordi solopgangen ændrer sig langsomt hen over kortet: med omkring et minut for hver 20 til 30 km, du bevæger dig mod øst eller vest. Appen gemmer de seneste koordinater, den har fået, så den kan vise morgendagens solopgang med det samme, når den åbner, og opdaterer dem i baggrunden. Hvis du har flyttet dig mere end 25 km, beregner den igen. Koordinaterne forlader aldrig telefonen.</p>
 
   <h2>2. Solligningerne</h2>
   <p>Selve solopgangen kommer fra de ligninger, NOAA bruger i sin Solar Calculator, som bygger på Jean Meeus' bog <em>Astronomical Algorithms</em> (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, beregningsdetaljer</a>). Appen bruger en open source-implementering af dem, pakken <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>, en portering af <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. For en given dato og et givet sted udregner den:</p>
@@ -84,7 +84,7 @@
   </ul>
 
   <h2>Når der ikke er nogen solopgang</h2>
-  <p>Nord for polarcirklen om vinteren og syd for den antarktiske polarcirkel i juni er der dage, hvor solen ikke står op. På de dage er der ingen solopgang at ringe ved, så alarmen ringer ikke. Appen kigger op til ni dage frem efter den næste rigtige solopgang på en af dine ugedage. Hvis du bor der, er appen ikke den rette alarm i mørketiden.</p>
+  <p>Nord for polarcirklen om vinteren og syd for den sydlige polarcirkel i juni er der dage, hvor solen ikke står op. På de dage er der ingen solopgang at ringe ved, så alarmen ringer ikke. Appen kigger op til ni dage frem efter den næste rigtige solopgang på en af dine ugedage. Hvis du bor der, er appen ikke den rette alarm i mørketiden.</p>
 
   <h2>Hvad der aldrig sker</h2>
   <p>Der uploades ingen placering, der kræves ingen konto, og der er ingen reklamer. Det eneste, der forlader telefonen, er nedbrudsrapporter uden din placering og købsoplysninger, der behandles af RevenueCat, hvis du køber Premium, som beskrevet i <a href="../privacy.html">privatlivspolitikken</a>.</p>

@@ -31,7 +31,7 @@
 
   <h2>Sammendrag</h2>
   <ul>
-    <li>Ingen konto, ingen tilmelding, ingen reklamer, ingen analyse.</li>
+    <li>Ingen konto, ingen tilmelding, ingen reklamer, ingen analyse af din brug.</li>
     <li>Din placering bruges kun på din enhed til at beregne solopgangstidspunkter. Den sendes aldrig nogen steder hen.</li>
     <li>To slags tekniske data kan forlade din enhed: anonyme nedbrudsrapporter, når appen støder på en fejl, og købsoplysninger, når du køber den valgfrie Premium-opgradering. Ingen af dem indeholder din placering.</li>
     <li>Hvis du vil, kan du også sende udvikleren en rapport på mail efter en alarm, der ikke ringede. Der sendes intet, medmindre du selv sender det.</li>
@@ -41,10 +41,10 @@
   <p>Appen beder om din enheds placering til ét eneste formål: at beregne solopgangstidspunktet, hvor du befinder dig. Beregningen foretages udelukkende på din enhed med astronomiske formler – der kontaktes ingen korttjeneste, vejrtjeneste eller server. Dine koordinater gemmes lokalt på din enhed, så alarmen bliver ved med at virke offline, og de indgår aldrig i nogen overførsel over netværket.</p>
 
   <h2>Nedbrudsrapporter</h2>
-  <p>Officielle versioner af appen indeholder fejlrapportering (via Sentry), så nedbrud kan findes og rettes. Rapporterne sendes kun, når der opstår en fejl, og indeholder tekniske detaljer om fejlen (såsom fejlmeddelelsen, stacksporet, appversionen og enhedsmodellen). De er konfigureret til at udelade personhenførbare oplysninger, og placeringskoordinater vedhæftes bevidst aldrig.</p>
+  <p>Officielle versioner af appen indeholder fejlrapportering (via Sentry), så nedbrud kan findes og rettes. Rapporterne sendes kun, når der opstår en fejl, og indeholder tekniske detaljer om fejlen (såsom fejlmeddelelsen, stack trace, appversionen og enhedsmodellen). De er konfigureret til at udelade personhenførbare oplysninger, og placeringskoordinater vedhæftes bevidst aldrig.</p>
 
   <h2>Rapporter, du sender</h2>
-  <p>Når appen opdager, at en alarm ikke ringede, tilbyder den at sende udvikleren en rapport på mail. Trykker du på det, åbnes din egen mailapp med en færdigskrevet besked: appversionen, enhedsmodellen og en teknisk log over, hvad alarmen gjorde (hvornår den blev stillet, om systemet udløste den, hvordan appen sidst blev lukket). Den indeholder ingen placering. Du kan læse og ændre beskeden, før du sender den, eller lade være med at sende den. Sender du den, når den frem til udvikleren som enhver anden mail, sammen med din mailadresse, og bruges kun til at undersøge problemet og svare dig. Vil du have den slettet, så spørg via kontaktmuligheden nedenfor.</p>
+  <p>Når appen opdager, at en alarm ikke ringede, tilbyder den at sende udvikleren en rapport på mail. Trykker du på det, åbnes din egen mailapp med en færdigskrevet besked: appversionen, enhedsmodellen og en teknisk log over, hvad alarmen gjorde (hvornår den blev stillet, om systemet udløste den, hvordan appen sidst blev lukket). Den indeholder ingen placering. Du kan læse og ændre beskeden, før du sender den, eller lade være med at sende den. Sender du den, når den frem til udvikleren som enhver anden mail, sammen med din mailadresse, og bruges kun til at undersøge problemet og svare dig. Vil du have den slettet, så bed om det via kontaktmuligheden nedenfor.</p>
 
   <h2>Køb (Premium)</h2>
   <p>Appen tilbyder en valgfri betalt opgradering ("Premium"), der sælges via Google Play på Android eller App Store på iPhone, som et årligt abonnement eller et engangskøb for livstid. For at validere køb og gendanne Premium på tværs af geninstallationer og enheder behandles købsoplysninger – det købte produkt, tidsstempler og et tilfældigt genereret anonymt app-bruger-id – af <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, en udbyder af købsinfrastruktur, og af den butik, du købte i (Google Play eller Apples App Store). Selve betalingen håndteres udelukkende af butikken: Appen og dens udvikler ser aldrig dine betalingsoplysninger. Hvis du aldrig køber noget, findes der ingen købsdata.</p>
@@ -57,13 +57,13 @@
     <tr><th>Tilladelse</th><th>Hvorfor</th></tr>
     <tr><th colspan="2" scope="colgroup">Android</th></tr>
     <tr><td>Placering</td><td>Beregne solopgangstidspunktet, hvor du er (kun på enheden).</td></tr>
-    <tr><td>Notifikationer og fuldskærmsadvarsler</td><td>Vise alarmen, når den ringer, også hen over låseskærmen, og den valgfrie påmindelse om sengetid.</td></tr>
-    <tr><td>Præcise alarmer</td><td>Ringe i det præcise solopgangsminut i stedet for, når Android lige når til det.</td></tr>
+    <tr><td>Notifikationer og fuldskærmsadvarsler</td><td>Vise alarmen, når den ringer, også på låseskærmen, og den valgfrie påmindelse om sengetid.</td></tr>
+    <tr><td>Præcise alarmer</td><td>Ringe præcis i solopgangsminuttet og ikke først, når Android får tid til det.</td></tr>
     <tr><td>Kør ved opstart</td><td>Genaktivere din alarm, når telefonen er blevet genstartet.</td></tr>
     <tr><td>Ignorer batterioptimering (valgfrit)</td><td>Forhindre aggressive batterisparere i at bringe alarmen til tavshed.</td></tr>
     <tr><td>Vibration, wake lock, adgang til Forstyr&nbsp;ikke</td><td>Sikre, at alarmen faktisk kan høres og ses, når den går i gang.</td></tr>
     <tr><th colspan="2" scope="colgroup">iPhone</th></tr>
-    <tr><td>Alarmer (AlarmKit)</td><td>Lade systemet ringe med alarmen i solopgangsminuttet, på låseskærmen og også i lydløs tilstand eller med fokus slået til.</td></tr>
+    <tr><td>Alarmer (AlarmKit)</td><td>Lade systemet udløse alarmen i solopgangsminuttet, på låseskærmen og også i lydløs tilstand eller med fokus slået til.</td></tr>
     <tr><td>Placering (når appen er i brug)</td><td>Beregne solopgangstidspunktet, hvor du er (kun på enheden).</td></tr>
     <tr><td>Notifikationer</td><td>Vise en vækkenotifikation ved hver alarm, påmindelsen før alarmen og den valgfrie påmindelse om sengetid.</td></tr>
   </table>
@@ -75,7 +75,7 @@
   <p>Hvis appens adfærd nogensinde ændrer sig på en måde, der påvirker dine data, bliver denne side opdateret, og datoen for "Senest opdateret" bliver ændret, før den version udgives.</p>
 
   <h2>Sletning af dine data</h2>
-  <p>Alt, hvad appen gemmer på din telefon, fjernes, når du afinstallerer den. For nedbrudsrapporter og købsoplysninger hos databehandlerne ovenfor, se <a href="delete-data.html">hvordan du anmoder om sletning af data</a>.</p>
+  <p>Alt, hvad appen gemmer på din telefon, fjernes, når du afinstallerer den. Vil du have slettet nedbrudsrapporter og købsoplysninger hos databehandlerne ovenfor, så se, <a href="delete-data.html">hvordan du anmoder om sletning af data</a>.</p>
 
   <h2>Kontakt</h2>
   <p>Spørgsmål eller bekymringer? Brug muligheden "Send feedback" i appen, eller kontakt udvikleren via kontaktlinket på <a href="index.html">forsiden</a>.</p>

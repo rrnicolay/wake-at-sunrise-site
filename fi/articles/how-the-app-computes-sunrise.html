@@ -56,12 +56,12 @@
   <p>Wake at Sunrise soi todellisen auringonnousun aikaan siellä, missä olet. Sen takana ei ole palvelinta: puhelin tekee kaiken työn. Tässä kerrotaan tarkalleen miten, vaihe vaiheelta, rajoitukset mukaan lukien.</p>
 
   <h2>1. Missä olet, suunnilleen</h2>
-  <p>Sovellus pyytää verkkotason tarkkuutta, ei GPS-tarkkuutta (Androidilla se pyytää vain likimääräistä sijaintia), joten sijainti on tarkka jonnekin sadan metrin ja muutaman kilometrin välille. Se riittää, koska auringonnousu muuttuu kartalla hitaasti: noin minuutin jokaista 20–30 kilometriä kohden, jonka liikut itään tai länteen. Sovellus säilyttää viimeksi saamansa koordinaatit, jotta se voi näyttää huomisen auringonnousun heti avautuessaan, ja päivittää ne taustalla. Jos olet liikkunut yli 25 km, se laskee uudelleen. Koordinaatit eivät koskaan poistu puhelimesta.</p>
+  <p>Sovellus pyytää verkkotason tarkkuutta, ei GPS-tarkkuutta (Androidilla se pyytää vain likimääräistä sijaintia), joten sijainnin tarkkuus on sadasta metristä muutamaan kilometriin. Se riittää, koska auringonnousu muuttuu kartalla hitaasti: noin minuutin aina, kun liikut 20–30 kilometriä itään tai länteen. Sovellus säilyttää viimeksi saamansa koordinaatit, jotta se voi näyttää huomisen auringonnousun heti avautuessaan, ja päivittää ne taustalla. Jos olet liikkunut yli 25 km, se laskee uudelleen. Koordinaatit eivät koskaan poistu puhelimesta.</p>
 
   <h2>2. Aurinkoyhtälöt</h2>
   <p>Itse auringonnousu saadaan yhtälöistä, joita NOAA käyttää Solar Calculator -laskurissaan ja jotka perustuvat Jean Meeusin kirjaan <em>Astronomical Algorithms</em> (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, laskennan yksityiskohdat</a>). Sovellus käyttää niiden avoimen lähdekoodin toteutusta, <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>-pakettia, joka on siirros <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>-kirjastosta. Annetulle päivälle ja paikalle se laskee:</p>
   <ul>
-    <li>missä kohtaa kiertorataansa Maa on, juliaanisesta päivästä;</li>
+    <li>missä kohtaa kiertorataansa Maa on, juliaanisen päivän perusteella;</li>
     <li>auringon näennäisen sijainnin tähtitaivaalla ja siitä auringon deklinaation eli sen, kuinka kaukana päiväntasaajan pohjois- tai eteläpuolella aurinko on;</li>
     <li>ajantasauksen eli aurinkoajan ja kellonajan eron kyseisenä päivänä;</li>
     <li>hetken, jolloin auringon keskipiste on 90,833 asteen päässä suoraan yläpuolella olevasta pisteestä.</li>
@@ -76,7 +76,7 @@
   <p>Sitten se antaa herätyksen järjestelmälle: Androidin herätyspalvelulle tai AlarmKitille, Applen iOS 26:ssa esittelemälle herätyskehykselle. Siksi herätys soi, vaikka sovellus olisi suljettu. Androidilla taustatehtävä tarkistaa aikataulun useita kertoja päivässä ja uudelleenkäynnistyksen jälkeen. iOS:ssä tulevat aamut ajastetaan etukäteen AlarmKitillä ja täydennetään, kun avaat sovelluksen tai lopetat herätyksen.</p>
 
   <h2>Kuinka tarkka se on?</h2>
-  <p>NOAA:n mukaan sen auringonnousun ja -laskun tulokset ovat minuutin tarkkuudella oikein 72 pohjoisen ja eteläisen leveysasteen välillä ja kymmenen minuutin tarkkuudella sen ulkopuolella. Käytännössä suuremmat erot tulevat todellisesta maailmasta:</p>
+  <p>NOAA:n mukaan sen auringonnousun ja -laskun tulokset ovat minuutin tarkkuudella oikein 72. pohjoisen ja 72. eteläisen leveysasteen välillä ja kymmenen minuutin tarkkuudella niiden ulkopuolella. Käytännössä suuremmat erot tulevat todellisesta maailmasta:</p>
   <ul>
     <li><strong>Horisontti.</strong> Yhtälöt olettavat tasaisen, merenpinnan tasoisen horisontin. Idässä olevat vuoret, mäet ja rakennukset tarkoittavat, että näet auringon myöhemmin.</li>
     <li><strong>Ilmakehä.</strong> Valon taittuminen vaihtelee lämpötilan ja ilmanpaineen mukaan, mikä voi siirtää näkyvää auringonnousua minuutin tai kaksi.</li>

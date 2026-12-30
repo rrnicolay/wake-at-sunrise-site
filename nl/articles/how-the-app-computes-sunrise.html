@@ -56,7 +56,7 @@
   <p>Wake at Sunrise gaat af bij de echte zonsopkomst waar je bent. Daar zit geen server achter: de telefoon doet al het werk. Hier lees je precies hoe, stap voor stap, inclusief de beperkingen.</p>
 
   <h2>1. Waar je ongeveer bent</h2>
-  <p>De app vraagt om nauwkeurigheid op netwerkniveau, niet om gps-precisie (op Android vraagt hij alleen om je geschatte locatie), dus de positie klopt tot op ergens tussen de honderd meter en een paar kilometer. Dat is genoeg, want de zonsopkomst verandert langzaam over de kaart: met ongeveer een minuut per 20 tot 30 km die je naar het oosten of westen gaat. De app bewaart de laatste coördinaten die hij heeft gekregen, zodat hij de zonsopkomst van morgen meteen kan tonen als hij opent, en ververst ze op de achtergrond. Ben je meer dan 25 km verplaatst, dan rekent hij opnieuw. De coördinaten verlaten de telefoon nooit.</p>
+  <p>De app vraagt om nauwkeurigheid op netwerkniveau, niet om gps-precisie (op Android vraagt hij alleen om je geschatte locatie), dus de positie kan honderd meter tot een paar kilometer afwijken. Dat is genoeg, want de zonsopkomst verandert langzaam over de kaart: met ongeveer een minuut per 20 tot 30 km die je naar het oosten of westen gaat. De app bewaart de laatste coördinaten die hij heeft gekregen, zodat hij de zonsopkomst van morgen meteen kan tonen als je hem opent, en ververst ze op de achtergrond. Ben je meer dan 25 km verplaatst, dan rekent hij opnieuw. De coördinaten verlaten de telefoon nooit.</p>
 
   <h2>2. De zonnevergelijkingen</h2>
   <p>De zonsopkomst zelf komt uit de vergelijkingen die NOAA gebruikt in zijn Solar Calculator, gebaseerd op het boek <em>Astronomical Algorithms</em> van Jean Meeus (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, details van de berekening</a>). De app gebruikt een opensource-implementatie ervan, het pakket <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>, een port van <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. Voor een bepaalde datum en plek berekent het:</p>
@@ -69,10 +69,10 @@
   <p>Dat laatste getal is de definitie van zonsopkomst. De extra 0,833 graden onder de horizon tellen de straal van de zon mee, omdat de zonsopkomst het moment is waarop de bovenrand verschijnt, plus de buiging van het licht door de atmosfeer, waardoor we de zon iets eerder zien dan ze geometrisch boven de horizon staat.</p>
 
   <h2>3. Brute kracht, en daarna een cache</h2>
-  <p>Het pakket vindt de zonsopkomst door de positie van de zon voor elke seconde van de dag te berekenen, wat op een telefoon ongeveer 80 milliseconden per datum kost. Dat is te traag om te herhalen terwijl je de schuifregelaar voor de verschuiving versleept, dus de app berekent twaalf dagen tegelijk in een achtergrondthread, slaat ze op en leest ze daarna uit het geheugen. De jaargrafiek op het startscherm neemt steekproeven van datums verspreid over het hele jaar, ook in een achtergrondthread.</p>
+  <p>Het pakket vindt de zonsopkomst door de positie van de zon voor elke seconde van de dag te berekenen, wat op een telefoon ongeveer 80 milliseconden per datum kost. Dat is te traag om te herhalen terwijl je de schuifregelaar voor de verschuiving versleept, dus de app berekent twaalf dagen tegelijk in een achtergrondthread, slaat ze op en leest ze daarna uit het geheugen. De jaargrafiek op het startscherm berekent een selectie van datums verspreid over het hele jaar, ook in een achtergrondthread.</p>
 
   <h2>4. Van zonsopkomst naar wekker</h2>
-  <p>De app telt je verschuiving op (tot 60 minuten voor of na zonsopkomst), rondt af op de dichtstbijzijnde minuut zodat de wekker precies afgaat op de tijd die hij toont, en zoekt de eerstvolgende dag die een van je gekozen wekdagen is. Hij rekent in UTC en laat de tijdzoneregels van de telefoon zelf omrekenen naar de lokale tijd, zodat zomertijd en wisselingen van tijdzone door het besturingssysteem worden afgehandeld.</p>
+  <p>De app telt je verschuiving bij de zonsopkomst op (tot 60 minuten ervoor of erna), rondt af op de dichtstbijzijnde minuut zodat de wekker precies afgaat op de tijd die hij toont, en zoekt de eerstvolgende dag die een van je gekozen wekdagen is. Hij rekent in UTC en laat de tijdzoneregels van de telefoon zelf omrekenen naar de lokale tijd, zodat zomertijd en wisselingen van tijdzone door het besturingssysteem worden afgehandeld.</p>
   <p>Daarna geeft hij de wekker door aan het systeem: de wekkerdienst van Android, of AlarmKit, het wekkerframework van Apple dat in iOS 26 is geïntroduceerd. Daarom gaat de wekker ook af als de app gesloten is. Op Android controleert een achtergrondtaak de planning een paar keer per dag en na een herstart. Op iOS worden de komende ochtenden vooraf ingepland met AlarmKit en aangevuld als je de app opent of een wekker stopt.</p>
 
   <h2>Hoe nauwkeurig is het?</h2>
@@ -84,7 +84,7 @@
   </ul>
 
   <h2>Als er geen zonsopkomst is</h2>
-  <p>Ten noorden van de noordpoolcirkel in de winter, en ten zuiden van de zuidpoolcirkel in juni, zijn er dagen waarop de zon niet opkomt. Op die dagen is er geen zonsopkomst om bij af te gaan, dus de wekker gaat niet af. De app kijkt tot negen dagen vooruit naar de volgende echte zonsopkomst op een van je wekdagen. Woon je daar, dan is de app niet de juiste wekker voor de poolnacht.</p>
+  <p>Ten noorden van de noordpoolcirkel in de winter, en ten zuiden van de zuidpoolcirkel in juni, zijn er dagen waarop de zon niet opkomt. Op die dagen is er geen zonsopkomst, dus gaat de wekker niet af. De app kijkt tot negen dagen vooruit naar de volgende echte zonsopkomst op een van je wekdagen. Woon je daar, dan is de app niet de juiste wekker voor de poolnacht.</p>
 
   <h2>Wat nooit gebeurt</h2>
   <p>Er wordt geen locatie geüpload, er is geen account nodig en er zijn geen advertenties. Het enige dat de telefoon verlaat, zijn crashrapporten, zonder je locatie, en aankoopgegevens die door RevenueCat worden verwerkt als je Premium koopt, zoals beschreven in het <a href="../privacy.html">privacybeleid</a>.</p>

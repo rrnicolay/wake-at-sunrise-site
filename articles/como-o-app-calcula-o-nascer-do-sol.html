@@ -56,7 +56,7 @@
   <p>O Wake at Sunrise toca no nascer do sol real onde você está. Não há servidor por trás disso: o celular faz todo o trabalho. Veja exatamente como, passo a passo, incluindo os limites.</p>
 
   <h2>1. Onde você está, mais ou menos</h2>
-  <p>O app pede precisão de rede, não a precisão do GPS (no Android ele solicita apenas a localização aproximada), então a posição fica certa dentro de algo entre cem metros e alguns quilômetros. Isso basta, porque o nascer do sol muda devagar no mapa: cerca de um minuto a cada 20 ou 30 km que você anda para leste ou oeste. O app guarda as últimas coordenadas que recebeu, para mostrar o nascer do sol de amanhã na hora em que abre, e as atualiza em segundo plano. Se você se moveu mais de 25 km, ele recalcula. As coordenadas nunca saem do celular.</p>
+  <p>O app pede precisão de rede, não a precisão do GPS (no Android ele solicita apenas a localização aproximada), então a posição tem uma margem de erro de cem metros a alguns quilômetros. Isso basta, porque o nascer do sol muda devagar no mapa: cerca de um minuto a cada 20 ou 30 km que você anda para leste ou oeste. O app guarda as últimas coordenadas que recebeu, para mostrar o nascer do sol de amanhã na hora em que abre, e as atualiza em segundo plano. Se você se moveu mais de 25 km, ele recalcula. As coordenadas nunca saem do celular.</p>
 
   <h2>2. As equações solares</h2>
   <p>O nascer do sol vem das equações que a NOAA usa na sua calculadora solar, baseadas no livro <em>Astronomical Algorithms</em>, de Jean Meeus (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, detalhes do cálculo</a>). O app usa uma implementação de código aberto dessas equações, o pacote <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>, uma versão do <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. Para uma data e um lugar, ele calcula:</p>
@@ -66,14 +66,14 @@
     <li>a equação do tempo, a diferença entre a hora solar e a hora do relógio naquela data;</li>
     <li>o momento em que o centro do Sol está a 90,833 graus do ponto bem acima da sua cabeça.</li>
   </ul>
-  <p>Esse último número é a definição de nascer do sol. Os 0,833 grau extras abaixo do horizonte somam o raio do Sol, já que o nascer do sol é quando a borda de cima aparece, e a curvatura da luz na atmosfera, que nos deixa ver o Sol um pouco antes de ele estar geometricamente acima do horizonte.</p>
+  <p>Esse último número é a definição de nascer do sol. Esse 0,833 grau a mais abaixo do horizonte soma o raio do Sol, já que o nascer do sol é quando a borda de cima aparece, e a curvatura da luz na atmosfera, que nos deixa ver o Sol um pouco antes de ele estar geometricamente acima do horizonte.</p>
 
   <h2>3. Força bruta, e depois um cache</h2>
   <p>O pacote encontra o nascer do sol calculando a posição do Sol para cada segundo do dia, o que leva uns 80 milissegundos por data num celular. É lento demais para repetir enquanto você arrasta o controle de ajuste, então o app calcula doze dias de uma vez numa tarefa em segundo plano, guarda o resultado e depois lê da memória. O gráfico do ano na tela inicial usa datas espalhadas pelo ano inteiro, também calculadas em segundo plano.</p>
 
   <h2>4. Do nascer do sol ao alarme</h2>
   <p>O app soma o seu ajuste (até 60 minutos antes ou depois do nascer do sol), arredonda para o minuto mais próximo, para que o alarme toque exatamente no horário que aparece na tela, e procura o próximo dia que seja um dos dias da semana escolhidos. Ele trabalha em UTC e deixa as regras de fuso do próprio celular converterem para o horário local, então horário de verão e troca de fuso ficam a cargo do sistema operacional.</p>
-  <p>Depois ele entrega o alarme ao sistema: o serviço de alarmes do Android, ou o AlarmKit, o framework de alarmes que a Apple lançou no iOS 26. É por isso que o alarme toca mesmo com o app fechado. No Android, uma tarefa em segundo plano confere o agendamento várias vezes por dia e depois de uma reinicialização. No iOS, as próximas manhãs ficam agendadas com antecedência no AlarmKit e são reabastecidas quando você abre o app ou para um alarme.</p>
+  <p>Depois ele entrega o alarme ao sistema: o serviço de alarmes do Android, ou o AlarmKit, o framework de alarmes que a Apple lançou no iOS 26. É por isso que o alarme toca mesmo com o app fechado. No Android, uma tarefa em segundo plano confere o agendamento várias vezes por dia e depois de uma reinicialização. No iOS, as próximas manhãs ficam agendadas com antecedência no AlarmKit e a lista é completada quando você abre o app ou desliga um alarme.</p>
 
   <h2>Qual é a precisão?</h2>
   <p>A NOAA informa que os resultados de nascer e pôr do sol têm precisão de um minuto entre 72 graus norte e sul, e de dez minutos além disso. Na prática, as diferenças maiores vêm do mundo real:</p>
@@ -84,7 +84,7 @@
   </ul>
 
   <h2>Quando não há nascer do sol</h2>
-  <p>Acima do Círculo Polar Ártico no inverno, e abaixo do Antártico em junho, há dias em que o sol não nasce. Nesses dias não há nascer do sol para tocar, então o alarme não toca. O app procura até nove dias à frente o próximo nascer do sol real num dos seus dias da semana. Se você mora num desses lugares, o app não é o despertador certo para a noite polar.</p>
+  <p>Acima do Círculo Polar Ártico no inverno, e abaixo do Antártico em junho, há dias em que o sol não nasce. Nesses dias não há nascer do sol para o alarme seguir, então ele não toca. O app procura até nove dias à frente o próximo nascer do sol real num dos dias da semana escolhidos. Se você mora num desses lugares, o app não é o despertador certo para a noite polar.</p>
 
   <h2>O que nunca acontece</h2>
   <p>Nenhuma localização é enviada, não é preciso criar conta e não há anúncios. As únicas coisas que saem do celular são relatórios de erro, sem a sua localização, e registros de compra processados pela RevenueCat se você comprar o Premium, como descrito na <a href="../privacidade.html">política de privacidade</a>.</p>
