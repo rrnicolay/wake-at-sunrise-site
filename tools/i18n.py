@@ -11,7 +11,7 @@ For each page in each language this script (idempotently):
     or a previous menu);
   - loads lang.js in <head> (remembers a manual choice; the root home page
     sends a first-time visitor to their browser's language);
-  - regenerates sitemap.xml with the alternates.
+  - regenerates sitemap.xml with the alternates, and sitemap.txt.
 
 Run from the site root after adding or changing pages:  python3 tools/i18n.py
 """
@@ -162,6 +162,10 @@ def sitemap():
             out.append("  </url>")
     out.append("</urlset>")
     open("sitemap.xml", "w", encoding="utf-8").write("\n".join(out) + "\n")
+    # The same pages as a plain list: Search Console never managed to read the
+    # XML one, valid as it is (four submissions since 2026-11-16).
+    pages = [url(PAGES[page][c]) for page in PAGES for c, _, _ in LANGS]
+    open("sitemap.txt", "w", encoding="utf-8").write("\n".join(pages) + "\n")
 
 
 if __name__ == "__main__":

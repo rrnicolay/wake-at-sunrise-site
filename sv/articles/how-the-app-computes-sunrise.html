@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Så räknar appen ut soluppgången — Wake at Sunrise</title>
-<meta name="description" content="Platsen, NOAA:s solekvationer, cachen och systemets alarm: exakt hur appen gör om var du är till morgondagens alarm, och hur exakt det är.">
+<meta name="description" content="Platsen, NOAA:s solekvationer, cachen och systemets alarm: så gör appen om din plats till morgondagens alarm, och så exakt är det.">
 <meta property="og:title" content="Så räknar Wake at Sunrise ut soluppgången i din telefon">
-<meta property="og:description" content="Platsen, NOAA:s solekvationer, cachen och systemets alarm: exakt hur appen gör om var du är till morgondagens alarm, och hur exakt det är.">
+<meta property="og:description" content="Platsen, NOAA:s solekvationer, cachen och systemets alarm: så gör appen om din plats till morgondagens alarm, och så exakt är det.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://rrnicolay.github.io/wake-at-sunrise-site/press/feature-graphic-sv.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Så räknar Wake at Sunrise ut soluppgången i din telefon",
-  "description": "Platsen, NOAA:s solekvationer, cachen och systemets alarm: exakt hur appen gör om var du är till morgondagens alarm, och hur exakt det är.",
+  "description": "Platsen, NOAA:s solekvationer, cachen och systemets alarm: så gör appen om din plats till morgondagens alarm, och så exakt är det.",
   "inLanguage": "sv",
   "datePublished": "2026-11-18",
   "dateModified": "2026-11-18",
@@ -53,20 +53,20 @@
   <h1>Så räknar Wake at Sunrise ut soluppgången i din telefon</h1>
   <div class="updated">18 november 2026 · <details class="langmenu"><summary>Svenska</summary><ul><li><a href="../../articles/how-the-app-computes-sunrise.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../../articles/como-o-app-calcula-o-nascer-do-sol.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="../../de/articles/how-the-app-computes-sunrise.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../../es/articles/how-the-app-computes-sunrise.html" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="../../nl/articles/how-the-app-computes-sunrise.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="how-the-app-computes-sunrise.html" hreflang="sv" lang="sv" data-lang="sv" aria-current="page">Svenska</a></li><li><a href="../../nb/articles/how-the-app-computes-sunrise.html" hreflang="nb" lang="nb" data-lang="nb">Norsk</a></li><li><a href="../../da/articles/how-the-app-computes-sunrise.html" hreflang="da" lang="da" data-lang="da">Dansk</a></li><li><a href="../../fi/articles/how-the-app-computes-sunrise.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a></li><li><a href="../../ru/articles/how-the-app-computes-sunrise.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li></ul></details></div>
 
-  <p>Wake at Sunrise ringer vid den verkliga soluppgången där du är. Det finns ingen server bakom det: telefonen gör allt arbete. Här är exakt hur, steg för steg, inklusive begränsningarna.</p>
+  <p>Wake at Sunrise ringer vid den verkliga soluppgången där du är. Det finns ingen server bakom det: telefonen gör allt arbete. Så här går det till, steg för steg, inklusive begränsningarna.</p>
 
   <h2>1. Ungefär var du är</h2>
   <p>Appen ber om noggrannhet på nätverksnivå, inte GPS-precision (på Android begär den bara ungefärlig plats), så positionen stämmer på allt från hundra meter till några kilometer. Det räcker, eftersom soluppgången ändras långsamt över kartan: ungefär en minut för varje 20 till 30 km du förflyttar dig österut eller västerut. Appen sparar de senaste koordinaterna den fick, så att den kan visa morgondagens soluppgång direkt när den öppnas, och uppdaterar dem i bakgrunden. Om du har förflyttat dig mer än 25 km räknar den om. Koordinaterna lämnar aldrig telefonen.</p>
 
   <h2>2. Solekvationerna</h2>
-  <p>Själva soluppgången kommer från de ekvationer som NOAA använder i sin Solar Calculator, som bygger på Jean Meeus bok <em>Astronomical Algorithms</em> (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, beräkningsdetaljer</a>). Appen använder en implementering med öppen källkod av dem, paketet <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>, en portering av <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. För ett givet datum och en given plats räknar den ut:</p>
+  <p>Själva soluppgången kommer från de ekvationer som NOAA använder i sin Solar Calculator, som bygger på Jean Meeus bok <em>Astronomical Algorithms</em> (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, beräkningsdetaljer</a>). Appen använder en implementering av dem med öppen källkod, paketet <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a>, en portering av <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. För ett givet datum och en given plats räknar den ut:</p>
   <ul>
     <li>var jorden befinner sig i sin bana, utifrån det julianska dygnet;</li>
     <li>solens skenbara position mot stjärnorna, och utifrån den solens deklination, hur långt norr eller söder om ekvatorn den står;</li>
     <li>tidsekvationen, skillnaden mellan soltid och klocktid det datumet;</li>
     <li>ögonblicket då solens mittpunkt är 90,833 grader från zenit.</li>
   </ul>
-  <p>Det sista talet är definitionen av soluppgång. De extra 0,833 graderna under horisonten räknar med solens radie, eftersom soluppgången är när den övre kanten syns, plus ljusets brytning i atmosfären, som gör att vi ser solen något innan den geometriskt står över horisonten.</p>
+  <p>Det sista talet är definitionen av soluppgång. De extra 0,833 graderna under horisonten består av solens radie, eftersom soluppgången är när den övre kanten syns, och av ljusets brytning i atmosfären, som gör att vi ser solen strax innan den geometriskt sett står över horisonten.</p>
 
   <h2>3. Råstyrka, sedan en cache</h2>
   <p>Paketet hittar soluppgången genom att beräkna solens position för varje sekund av dygnet, vilket tar runt 80 millisekunder per datum i en telefon. Det är för långsamt för att upprepas medan du drar i reglaget för förskjutning, så appen räknar ut tolv dagar på en gång i en bakgrundstråd, sparar dem och läser dem sedan från minnet. Årsdiagrammet på startskärmen tar stickprov på datum över hela året, också i en bakgrundstråd.</p>
@@ -76,7 +76,7 @@
   <p>Sedan lämnar den över alarmet till systemet: Androids alarmtjänst, eller AlarmKit, Apples ramverk för alarm som introducerades i iOS 26. Därför ringer alarmet även om appen är stängd. På Android kontrollerar en bakgrundsuppgift schemat flera gånger om dagen och efter en omstart. På iOS schemaläggs kommande morgnar i förväg med AlarmKit och fylls på när du öppnar appen eller stoppar ett alarm.</p>
 
   <h2>Hur exakt är det?</h2>
-  <p>Enligt NOAA är dess resultat för soluppgång och solnedgång korrekta inom en minut mellan 72 grader nord och syd, och inom tio minuter bortom det. I praktiken kommer de större skillnaderna från den verkliga världen:</p>
+  <p>Enligt NOAA stämmer dess resultat för soluppgång och solnedgång på en minut när mellan 72 grader nord och syd, och på tio minuter när utanför det området. I praktiken kommer de större skillnaderna från den verkliga världen:</p>
   <ul>
     <li><strong>Horisonten.</strong> Ekvationerna utgår från en plan horisont i havsnivå. Berg, kullar och byggnader i öster gör att du ser solen senare.</li>
     <li><strong>Atmosfären.</strong> Ljusbrytningen varierar med temperatur och lufttryck, vilket kan flytta den synliga soluppgången en minut eller två.</li>
