@@ -56,7 +56,7 @@
   <p>Wake at Sunrise rings at the real sunrise where you are. There is no server behind that: the phone does all the work. Here is exactly how, step by step, including the limits.</p>
 
   <h2>1. Where you are, approximately</h2>
-  <p>The app asks for network-level accuracy, not GPS precision (on Android it requests only approximate location), so the fix is good to somewhere between a hundred metres and a few kilometres. That is enough, because sunrise changes slowly across the map: by about a minute for every 20 to 30 km you move east or west. The app keeps the last coordinates it got, so it can show tomorrow's sunrise instantly when it opens, and refreshes them in the background. If you have moved more than 25 km, it recomputes. The coordinates never leave the phone.</p>
+  <p>The app asks for network-level accuracy, not GPS precision (on Android it requests only approximate location), so the fix is good to somewhere between a hundred meters and a few kilometers. That is enough, because sunrise changes slowly across the map: by about a minute for every 15 to 30 km you move east or west. The app keeps the last coordinates it got, so it can show tomorrow's sunrise instantly when it opens, and refreshes them in the background. If you have moved more than 25 km, it recomputes. The coordinates never leave the phone.</p>
 
   <h2>2. The solar equations</h2>
   <p>The sunrise itself comes from the equations NOAA uses in its Solar Calculator, which are based on Jean Meeus's book <em>Astronomical Algorithms</em> (<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA, calculation details</a>). The app uses an open-source implementation of them, the <a href="https://pub.dev/packages/sunrise_sunset_calc">sunrise_sunset_calc</a> package, a port of <a href="https://github.com/kelvins/sunrisesunset">kelvins/sunrisesunset</a>. For a given date and place it works out:</p>
@@ -64,16 +64,16 @@
     <li>where the Earth is in its orbit, from the Julian day;</li>
     <li>the sun's apparent position against the stars, and from it the sun's declination, how far north or south of the equator it is;</li>
     <li>the equation of time, the difference between sun time and clock time on that date;</li>
-    <li>the moment the sun's centre is 90.833 degrees from straight overhead.</li>
+    <li>the moment the sun's center is 90.833 degrees from straight overhead.</li>
   </ul>
-  <p>That last number is the definition of sunrise. The extra 0.833 degrees below the horizon count the sun's radius, since sunrise is when the top edge appears, plus the bending of light by the atmosphere, which lets us see the sun slightly before it is geometrically above the horizon.</p>
+  <p>That last number is the definition of sunrise. The extra 0.833 degrees below the horizon account for the sun's radius, since sunrise is when the top edge appears, and for the bending of light by the atmosphere, which lets us see the sun slightly before it is geometrically above the horizon.</p>
 
   <h2>3. Brute force, then a cache</h2>
   <p>The package finds sunrise by evaluating the sun's position for every second of the day, which takes around 80 milliseconds per date on a phone. That is too slow to repeat while you drag the offset slider, so the app computes twelve days at once in a background thread, stores them, and reads them from memory after that. The year chart on the home screen samples dates across the whole year, also in a background thread.</p>
 
   <h2>4. From sunrise to an alarm</h2>
-  <p>The app adds your offset (up to 60 minutes before or after sunrise), rounds to the nearest minute so the alarm rings at exactly the time it displays, and finds the next day that is one of your chosen weekdays. It works in UTC and lets the phone's own time-zone rules convert to local time, so daylight saving changes and time-zone changes are handled by the operating system.</p>
-  <p>Then it hands the alarm to the system: Android's alarm service, or AlarmKit, Apple's alarm framework introduced in iOS 26. That is why the alarm rings even if the app is closed. On Android, a background task checks the schedule several times a day and after a restart. On iOS, upcoming mornings are scheduled ahead with AlarmKit and refilled when you open the app or stop an alarm.</p>
+  <p>The app adds your offset (up to 60 minutes before or after sunrise), rounds to the nearest minute so the alarm rings at exactly the time it displays, and finds the next day that is one of your chosen days. It works in UTC and lets the phone's own time-zone rules convert to local time, so daylight saving changes and time-zone changes are handled by the operating system.</p>
+  <p>Then it hands the alarm to the system: Android's alarm service, or AlarmKit, Apple's alarm framework introduced in iOS 26. That is why the alarm rings even if the app is closed. On Android, a background task checks the schedule several times a day and after a restart. On iOS, upcoming mornings are scheduled ahead with AlarmKit, and more are added when you open the app or stop an alarm.</p>
 
   <h2>How accurate is it?</h2>
   <p>NOAA states that its sunrise and sunset results are accurate to within a minute between 72 degrees north and south, and within ten minutes beyond that. In practice the bigger differences come from the real world:</p>
@@ -84,7 +84,7 @@
   </ul>
 
   <h2>When there is no sunrise</h2>
-  <p>North of the Arctic Circle in winter, and south of the Antarctic one in June, there are days when the sun does not rise. On those days there is no sunrise to ring at, so the alarm does not ring. The app looks up to nine days ahead for the next real sunrise on one of your weekdays. If you live there, the app is not the right alarm for polar night.</p>
+  <p>North of the Arctic Circle in winter, and south of the Antarctic Circle in June, there are days when the sun does not rise. On those days there is no sunrise to ring at, so the alarm does not ring. The app looks up to nine days ahead for the next real sunrise on one of your chosen days. If you live there, the app is not the right alarm for polar night.</p>
 
   <h2>What never happens</h2>
   <p>No location is uploaded, no account is needed and there are no ads. The only things that leave the phone are crash reports, without your location, and two kinds of records processed by RevenueCat: your purchase, if you buy Premium, and a note each time the Premium screen is shown, as described in the <a href="../privacy.html">privacy policy</a>.</p>
@@ -93,7 +93,7 @@
   <h2>More articles</h2>
   <ul>
     <li><a href="sunrise-through-the-year.html">How far sunrise moves through the year</a></li>
-    <li><a href="waking-at-sunrise-while-travelling.html">Waking at sunrise while travelling</a></li>
+    <li><a href="waking-at-sunrise-while-travelling.html">Waking at sunrise while traveling</a></li>
     <li><a href="waking-with-the-sun.html">Why waking up with the sun works</a></li>
   </ul>
 

@@ -31,20 +31,21 @@
 
   <h2>Summary</h2>
   <ul>
-    <li>No account, no sign-up, no ads. The only thing the app reports about how it is used is each time the Premium screen is shown (see Purchases).</li>
+    <li>No account, no sign-up, no ads. The app reports only one thing about how it is used: each time the Premium screen is shown (see Purchases).</li>
     <li>Your location is used on your device only, to compute sunrise times. It is never transmitted anywhere.</li>
     <li>Three kinds of technical data can leave your device: anonymous crash reports when the app hits an error, purchase records when you buy the optional Premium upgrade, and a note each time the Premium screen is shown. None of them includes your location.</li>
-    <li>If you choose to, you can also e-mail the developer a report after a missed alarm. Nothing is sent unless you send it yourself.</li>
+    <li>If you choose to, you can also email the developer a report after a missed alarm. Nothing is sent unless you send it yourself.</li>
   </ul>
 
   <h2>Location</h2>
   <p>The app asks for your device's location for a single purpose: calculating the sunrise time at your position. The calculation is performed entirely on your device using astronomical formulas — no map service, weather service, or server is contacted. Your coordinates are stored locally on your device so the alarm keeps working offline, and they are never included in any network transmission.</p>
 
   <h2>Crash reports</h2>
-  <p>Official builds of the app include error reporting (via Sentry) so that crashes can be found and fixed. These reports are sent only when an error occurs and contain technical details about the failure (such as the error message, stack trace, app version, and device model). They are configured to exclude personally identifying information, and location coordinates are deliberately never attached to them.</p>
+  <p>Official builds of the app include error reporting (via Sentry) so that crashes can be found and fixed. These reports are sent only when an error occurs and contain technical details about the failure (such as the error message, stack trace, app version, and device model). They are configured to exclude personally identifying information, and location coordinates are deliberately never attached to them. An alarm that did not ring, or did not ring as it should, counts as an error too and is reported in the same way.</p>
 
   <h2>Reports you send</h2>
-  <p>When the app detects that an alarm did not ring, it offers to e-mail the developer a report. Tapping that opens your own e-mail app with a message already written: the app version, the device model and a technical log of what the alarm did (when it was set, whether the system fired it, how the app was last closed). It contains no location. You can read and change the message before sending it, or not send it at all. If you send it, it reaches the developer like any e-mail, together with your e-mail address, and is used only to investigate the problem and to reply to you. To have it deleted, ask through the contact option below.</p>
+  <p>When the app detects that an alarm did not ring, it offers to email the developer a report. Tapping that opens your own email app with a message already written: the app version, the device model and a technical log of what the alarm did (when it was set, whether the system fired it, how the app was last closed). It contains no location. You can read and change the message before sending it, or not send it at all. If you send it, it reaches the developer like any email, together with your email address, and is used only to investigate the problem and to reply to you. To have it deleted, ask through the contact option below.</p>
+  <p>Settings also has <strong>Share Logs</strong>, under Diagnostics. It opens your phone's share menu so you can send the app's technical log to anyone you choose. If you turned on <strong>Detailed Logs</strong>, that file also contains your location. Nothing is sent unless you send it yourself.</p>
 
   <h2>Purchases (Premium)</h2>
   <p>The app offers an optional paid upgrade ("Premium"), sold through Google Play on Android or the App Store on iPhone, as an annual subscription or a one-time lifetime purchase. To validate purchases and restore Premium across reinstalls and devices, purchase records — the product bought, timestamps, and a randomly generated anonymous app-user ID — are processed by <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, a purchase-infrastructure provider, and by the store you bought it from (Google Play or Apple's App Store). Payment itself is handled entirely by that store: the app and its developer never see your payment details. If you never buy anything, no purchase data exists. Each time the Premium screen is shown, the app also tells RevenueCat that it was shown and which setting opened it (the bedtime reminder, the alarm sounds or another setting that needs Premium), together with the same anonymous ID and the offer on screen, so that the developer can see how many people look at the offer before buying. Nothing else about how you use the app is sent.</p>
@@ -65,7 +66,7 @@
     <tr><th colspan="2" scope="colgroup">iPhone</th></tr>
     <tr><td>Alarms (AlarmKit)</td><td>Let the system ring the alarm at the sunrise minute, on the lock screen and through Silent mode and Focus.</td></tr>
     <tr><td>Location (while using the app)</td><td>Compute sunrise time for where you are (on-device only).</td></tr>
-    <tr><td>Notifications</td><td>Show a wake-up notification beside each alarm, the reminder before the alarm, and the optional bedtime reminder.</td></tr>
+    <tr><td>Notifications</td><td>Show a wake-up notification alongside each alarm, the reminder before the alarm, and the optional bedtime reminder.</td></tr>
   </table>
 
   <h2>Children</h2>
